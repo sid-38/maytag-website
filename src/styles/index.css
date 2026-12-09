@@ -38,14 +38,14 @@
 
 @keyframes announcement-banner-scroll {
   from {
-    transform: translateX(-50%);
+    transform: translateX(0);
   }
   to {
-    transform: translateX(0);
+    transform: translateX(-50%);
   }
 }
 
-/* Site-wide announcement banner: fixed label on the left, text scrolls left to right beside it. */
+/* Site-wide announcement banner: fixed label on the left, text scrolls right to left beside it (so the sentence reads start-first). */
 .announcement-banner__label {
   /* slanted right edge */
   clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
@@ -102,3 +102,29 @@
   }
 }
 
+
+/*
+ * Homepage slideshow: the viewport spans the full page width (so each slide lays out normally), but it is
+ * clipped to the card's width plus the space up to the arrow buttons (so the card shadow stays visible). Slides therefore only travel
+ * between the left and right arrow buttons instead of across the whole page.
+ * card width = 7/8 of the 1200px content column (minus its horizontal padding, 1rem / 1.5rem from sm).
+ */
+.home-slideshow__viewport {
+  --slideshow-pad: 1rem;
+  --slideshow-reach: 12px;
+  --slideshow-card: calc((min(100%, 1200px) - 2 * var(--slideshow-pad)) * 7 / 8);
+  clip-path: inset(0 calc((100% - var(--slideshow-card)) / 2 - var(--slideshow-reach)));
+}
+
+@media (min-width: 640px) {
+  .home-slideshow__viewport {
+    --slideshow-pad: 1.5rem;
+  }
+}
+
+/* From lg (desktop) the arrows sit 19px outside the card: the visible area reaches right up to them. */
+@media (min-width: 1024px) {
+  .home-slideshow__viewport {
+    --slideshow-reach: 19px;
+  }
+}

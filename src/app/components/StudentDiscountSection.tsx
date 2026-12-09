@@ -36,7 +36,7 @@ export function StudentDiscountContent() {
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-      <div className="mb-12 text-center">
+      <div className="mx-auto mb-12 w-7/8 text-center">
         <h2
           id="student-discount-heading"
           className="mb-4 text-3xl font-bold text-black sm:text-4xl"
@@ -58,7 +58,7 @@ export function StudentDiscountContent() {
         </div>
       </div>
 
-      <div className="relative mx-auto grid w-7/8 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-[0px_12px_32px_rgba(0,0,0,0.08),0px_2px_8px_rgba(0,0,0,0.04)] lg:grid-cols-[minmax(220px,280px)_1fr]">
+      <div data-slide-card className="relative mx-auto grid w-7/8 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-[0px_12px_32px_rgba(0,0,0,0.08),0px_2px_8px_rgba(0,0,0,0.04)] lg:grid-cols-[minmax(220px,280px)_1fr]">
         <div className="relative z-10 h-64 sm:h-80 lg:h-full">
           <img
             src="/images/student-discount-students.png"
