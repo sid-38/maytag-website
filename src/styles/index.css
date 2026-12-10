@@ -128,3 +128,255 @@
     --slideshow-reach: 19px;
   }
 }
+
+/*
+ * Christmas Raffle popup (ChristmasRafflePopup.tsx).
+ * Frame: a festive gradient ring that rotates around the card, with a soft glow behind it and a
+ * string of twinkling lights across the top. Snow falls on the overlay. All motion stops for
+ * prefers-reduced-motion.
+ */
+@property --raffle-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes raffle-spin {
+  to {
+    --raffle-angle: 360deg;
+  }
+}
+
+@keyframes raffle-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes raffle-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes raffle-pop {
+  from {
+    transform: translateY(18px) scale(0.94);
+  }
+  60% {
+    transform: translateY(-3px) scale(1.01);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes raffle-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 6px 2px var(--raffle-bulb), 0 0 14px 4px color-mix(in srgb, var(--raffle-bulb) 55%, transparent);
+  }
+  50% {
+    opacity: 0.45;
+    box-shadow: 0 0 2px 0 var(--raffle-bulb);
+  }
+}
+
+@keyframes raffle-snowfall {
+  from {
+    transform: translate3d(0, -5vh, 0);
+  }
+  to {
+    transform: translate3d(var(--raffle-drift, 0px), 105vh, 0);
+  }
+}
+
+@keyframes raffle-star-glow {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 4px rgba(255, 214, 0, 0.5));
+  }
+  50% {
+    transform: scale(1.12) rotate(8deg);
+    filter: drop-shadow(0 0 12px rgba(255, 214, 0, 0.9));
+  }
+}
+
+/* Stocking swing: pivots on its hanging loop; angle, speed and start are randomised per stocking. */
+@keyframes raffle-sock-swing {
+  0%,
+  100% {
+    transform: rotate(calc(var(--raffle-sock-angle, 4deg) * -1));
+  }
+  50% {
+    transform: rotate(var(--raffle-sock-angle, 4deg));
+  }
+}
+
+@keyframes raffle-bokeh-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(10px, -14px, 0);
+  }
+}
+
+.raffle-overlay[data-state='open'] {
+  animation: raffle-fade-in 300ms ease-out;
+}
+
+.raffle-overlay[data-state='closed'] {
+  animation: raffle-fade-out 200ms ease-in forwards;
+}
+
+.raffle-popup[data-state='open'] {
+  animation: raffle-fade-in 300ms ease-out;
+}
+
+.raffle-popup[data-state='closed'] {
+  animation: raffle-fade-out 180ms ease-in forwards;
+}
+
+.raffle-popup[data-state='open'] .raffle-popup__inner {
+  animation: raffle-pop 520ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.raffle-frame,
+.raffle-glow {
+  background: conic-gradient(
+    from var(--raffle-angle),
+    #ffd600,
+    #00bfb3,
+    #e6007e,
+    #ffd600,
+    #00bfb3,
+    #e6007e,
+    #ffd600
+  );
+  animation: raffle-spin 6s linear infinite;
+}
+
+.raffle-glow {
+  position: absolute;
+  inset: 4px;
+  border-radius: 26px;
+  filter: blur(18px);
+  opacity: 0.55;
+}
+
+.raffle-script {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.raffle-star {
+  animation: raffle-star-glow 2.8s ease-in-out infinite;
+}
+
+.raffle-sock {
+  transform-origin: 50% 4%;
+  animation-name: raffle-sock-swing;
+  animation-duration: 3s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.raffle-bokeh {
+  animation: raffle-bokeh-drift 9s ease-in-out infinite;
+}
+
+.raffle-bulb {
+  /* hangs "down" from its socket at the wire; the parent span rotates it for the side strings */
+  position: absolute;
+  top: 0;
+  left: -4.5px;
+  width: 9px;
+  height: 13px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--raffle-bulb);
+  animation: raffle-twinkle 1.8s ease-in-out infinite;
+}
+
+.raffle-bulb::before {
+  /* bulb socket */
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 5px;
+  height: 4px;
+  border-radius: 1px;
+  background: #2d5a50;
+  transform: translateX(-50%);
+}
+
+/* String lights: the wire sits just outside the frame edge; bottom/right mirror top/left. */
+.raffle-lights--top,
+.raffle-lights--bottom {
+  left: 24px;
+  right: 24px;
+  height: 20px;
+}
+
+.raffle-lights--top {
+  top: -7px;
+}
+
+.raffle-lights--bottom {
+  bottom: -7px;
+  transform: scaleY(-1);
+}
+
+.raffle-lights--left,
+.raffle-lights--right {
+  top: 24px;
+  bottom: 24px;
+  width: 20px;
+}
+
+.raffle-lights--left {
+  left: -7px;
+}
+
+.raffle-lights--right {
+  right: -7px;
+  transform: scaleX(-1);
+}
+
+.raffle-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.raffle-snow__flake {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+  animation-name: raffle-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .raffle-frame,
+  .raffle-glow,
+  .raffle-star,
+  .raffle-bokeh,
+  .raffle-sock,
+  .raffle-bulb,
+  .raffle-popup[data-state='open'] .raffle-popup__inner {
+    animation: none;
+  }
+
+  .raffle-snow {
+    display: none;
+  }
+}

@@ -16,7 +16,7 @@ export const HOLIDAY_SECTION_HASH = `#${HOLIDAY_SECTION_ID}`;
 export const HOLIDAY_SLIDE_EVENT = 'maytag:show-holiday-slide';
 
 /** Today's calendar date in US Eastern as `YYYY-MM-DD` (en-CA formats dates that way). */
-function todayInEastern(now: Date = new Date()): string {
+export function todayInEastern(now: Date = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: HOLIDAY_TIME_ZONE,
     year: 'numeric',
